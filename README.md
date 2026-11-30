@@ -25,7 +25,7 @@ Most popular skill stacks solve this for huge engineering orgs with stacked PR t
 - **Catch real-user breakage before customers do.** [`/beta-testers`](./skills/beta-testers/SKILL.md) is my favourite skill in the whole stack. It spins up 10 realistic user personas (a 62-year-old who hates tech, a mobile-first thumb scroller, a double-clicker, a dark-mode skeptic, and more) to click through your actual app and hand back one reproducible bug report.
 - **Stop sneaky breaking changes, silent nerfs, and fake green tests.** [`/blast-radius`](./skills/blast-radius/SKILL.md) traces past grep and proves safety by running real code. [`/pre-ship-review`](./skills/pre-ship-review/SKILL.md) runs 4 read-only lenses plus a skeptic and flags silent product nerfing, cache/compute walls, and weakened or gamed tests. [`/nerf-audit`](./skills/nerf-audit/SKILL.md) runs a cross-provider forensic audit (a different model family than the code author) for Notes-App over-blocking, compute/training/cache slowdowns, rival-provider handicapping, and review bureaucracy. [`/council`](./skills/council/SKILL.md) puts 3 different model families on a risky diff blind with equal context fidelity.
 - **Turn real bugs and repeat mistakes into permanent checks.** [`/replay-customer-bug`](./skills/replay-customer-bug/SKILL.md) turns a support screenshot or call into an anonymized replay test. [`/correction-loop`](./skills/correction-loop/SKILL.md) fixes repeated mistakes at the highest level that holds (architecture, types, lint, test, docs last).
-- **Ship honestly.** [`/land-pr`](./skills/land-pr/SKILL.md) pins merges to the checked commit SHA and verifies the live deploy before anyone says "live". [`/stakeholder-reply`](./skills/stakeholder-reply/SKILL.md) drafts a short human update from verified facts only and never sends without your yes.
+- **Ship honestly.** [`/land-pr`](./skills/land-pr/SKILL.md) pins merges to the checked commit SHA and verifies the live deploy before anyone says "live". [`/stakeholder-reply`](./skills/stakeholder-reply/SKILL.md) drafts a short human update from verified facts only and never sends without your yes. [`/anti-ai-writing`](./skills/anti-ai-writing/SKILL.md) strips AI tells from any copy a person will read, without inventing facts to sound specific.
 - **Keep one rule over all of it: no receipt, no merge.**
 
 Works from one repo across **Antigravity**, **Cursor**, **Claude Code**, **Codex**, **T3 Code**, **OpenCode**, **GitHub Copilot**, **Windsurf**, **Gemini CLI**, and any other Agent Skills runtime. Fork it, strip out whatever you do not need, and make it yours.
@@ -78,12 +78,13 @@ audit & trim tests: /test-fit --batches 3 fix CI bypasses, fill gaps, and cut sl
 run an issue list:  /work-queue do VOC-120, VOC-124, and VOC-129 in order to PR open
 ship it cleanly:    /land-pr merge when green and verify live
 customer update:    /stakeholder-reply draft a short Swedish email to Anna saying it is live
+de-AI some copy:    /anti-ai-writing edit the launch post in content/blog/new-harness.md
 aim 10x higher:     /be-delusional make the CSV import a bit faster
 climb an eval/fix:  /hill-climb get the booking eval above 95% and stop if gains plateau
 unstick a loop:     /strongman push this local Playwright setup over the finish line
 ```
 
-## All 27 skills
+## All 28 skills
 
 <details>
 <summary>Open the full skill list</summary>
@@ -136,6 +137,7 @@ unstick a loop:     /strongman push this local Playwright setup over the finish 
 | --- | --- | --- |
 | [`/land-pr`](./skills/land-pr/SKILL.md) | Merging a ready PR and confirming it is live | Classifies CI failures (2-round cap), pins merge to the checked head SHA, verifies live deploy via ancestor check, cleans up branches/worktrees, and reports exact state |
 | [`/stakeholder-reply`](./skills/stakeholder-reply/SKILL.md) | Drafting an email, SMS, or chat reply to a customer, partner, or colleague | Short human message in the recipient's language built strictly from verified session facts; never sends without an explicit yes in the current turn |
+| [`/anti-ai-writing`](./skills/anti-ai-writing/SKILL.md) | Drafting or polishing any copy a person will read (posts, emails, landing pages, docs, PR descriptions) | Removes AI tells by tier (vocabulary, staging, participle-heavy grammar, formatting, chatbot residue, and over-correction), keeps every fact with a preservation receipt, never invents specifics, and covers English and Swedish |
 | [`/correction-loop`](./skills/correction-loop/SKILL.md) | After a reviewer, CI, or user catches a repeated mistake | Fixes at the highest level that holds (Architecture > Types > Lint/Check > Behavioral test > Docs) with red-without-fix proof |
 | [`/reflect`](./skills/reflect/SKILL.md) | After a long or bumpy session | Mines durable lessons and proposes edits to `frond`, `AGENTS.md`, or `/correction-loop` |
 
