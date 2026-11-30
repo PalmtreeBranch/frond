@@ -159,6 +159,21 @@ const REQUIRED_SKILL_GUARDRAILS = [
     mustMatch: /small, independently mergeable pr/i,
     reason: 'must enforce small-PR, low-revert batching instead of giant test-suite rewrites',
   },
+  {
+    file: 'skills/be-delusional/SKILL.md',
+    mustMatch: /never weaken the hard invariant to hit the target/i,
+    reason: 'must forbid relaxing correctness, tests, or user data to hit an aggressive target',
+  },
+  {
+    file: 'skills/be-delusional/SKILL.md',
+    mustMatch: /honest floor beats fake 100x/i,
+    reason: 'must require a measured ceiling proof instead of a gamed or claimed order-of-magnitude win',
+  },
+  {
+    file: 'skills/be-delusional/SKILL.md',
+    mustMatch: /stop after writing the prompt/i,
+    reason: 'must hand back the rewritten prompt for review instead of executing it',
+  },
 ];
 
 function walk(dir) {
