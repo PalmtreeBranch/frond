@@ -47,6 +47,7 @@ Load and follow the matching sibling skill whenever a trigger hits:
 | Picking the right skill or checking setup status | [`../frond-help/SKILL.md`](../frond-help/SKILL.md) |
 | Deciding whether an idea, issue, or stuck task is worth building now, for upcoming scale, or skipping | [`../business-value/SKILL.md`](../business-value/SKILL.md) |
 | Ambiguous idea or rough Linear/GitHub ticket before building | [`../sharpen/SKILL.md`](../sharpen/SKILL.md) |
+| Request aims for a modest tweak, or an agent shrinks scope to fit a human-team time estimate | [`../be-delusional/SKILL.md`](../be-delusional/SKILL.md) |
 | Ordered list of issues/tasks or approved numbered plan | [`../work-queue/SKILL.md`](../work-queue/SKILL.md) |
 | Adding or changing visible UI, dashboard cards, nav items, or settings | [`../feature-fit/SKILL.md`](../feature-fit/SKILL.md) |
 | Fixing a bug or adding a focused regression check | [`../repro-first/SKILL.md`](../repro-first/SKILL.md) |

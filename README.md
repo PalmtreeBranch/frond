@@ -78,11 +78,12 @@ audit & trim tests: /test-fit --batches 3 fix CI bypasses, fill gaps, and cut sl
 run an issue list:  /work-queue do VOC-120, VOC-124, and VOC-129 in order to PR open
 ship it cleanly:    /land-pr merge when green and verify live
 customer update:    /stakeholder-reply draft a short Swedish email to Anna saying it is live
+aim 10x higher:     /be-delusional make the CSV import a bit faster
 climb an eval/fix:  /hill-climb get the booking eval above 95% and stop if gains plateau
 unstick a loop:     /strongman push this local Playwright setup over the finish line
 ```
 
-## All 26 skills
+## All 27 skills
 
 <details>
 <summary>Open the full skill list</summary>
@@ -99,6 +100,7 @@ unstick a loop:     /strongman push this local Playwright setup over the finish 
 | --- | --- | --- |
 | [`/business-value`](./skills/business-value/SKILL.md) | Prioritizing an idea/issue, or deciding whether to keep going when stuck | Checks real usage analytics (PostHog, GA, DB) and 1-3 month growth trajectory, then returns `BUILD NOW`, `BUILD NOW (CRITICAL FIX)`, `BUILD NOW FOR UPCOMING SCALE`, `SIMPLIFY`, `DEFER`, or `SKIP / STOP` |
 | [`/sharpen`](./skills/sharpen/SKILL.md) | Starting from a vague idea or rough ticket | Rewrites the brief deeper (not bigger) with raw source files, cheap prototypes to run, and product calls left to you |
+| [`/be-delusional`](./skills/be-delusional/SKILL.md) | A request aims for a small tweak, or an agent scopes down to a human-team estimate | Names the tame ceiling, picks one 10x-100x lever on the same axis (leap, radical subtraction, total systematization, or exhaustive proof), fences it with a hard invariant and a proof bar with an honest floor, then hands back one prompt and stops |
 | [`/feature-fit`](./skills/feature-fit/SKILL.md) | Before adding a UI card, tab, or toggle, or auditing a UI diff | Forces a placement verdict: `CUT`, `DEFAULT`, `INTEGRATE`, `REPLACE`, or `NEW SURFACE` |
 | [`/work-queue`](./skills/work-queue/SKILL.md) | Working through an ordered Linear or GitHub issue list | One issue per branch and PR, one live status table, skips blocked items without stalling independent ones, hands PRs to `/land-pr` |
 

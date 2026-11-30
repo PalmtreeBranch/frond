@@ -24,6 +24,7 @@ Check two things and mention them **only** when relevant to the user's question:
 | Configure models for this tool (Antigravity, Claude Code, Cursor, Codex, T3 Code) | [`/setup-frond`](../setup-frond/SKILL.md) | `/setup-frond` |
 | Evaluate whether an idea, issue, or stuck task is worth building now, for upcoming scale, or skipping | [`/business-value`](../business-value/SKILL.md) | `/business-value is VOC-142 worth building now given our 2-month growth plan?` |
 | Make a vague idea or rough Linear ticket sharper before coding | [`/sharpen`](../sharpen/SKILL.md) | `/sharpen add exportable monthly reports to the portal` |
+| Turn a modest request into a 10x-100x target with a hard invariant and proof bar | [`/be-delusional`](../be-delusional/SKILL.md) | `/be-delusional make the CSV import a bit faster` |
 | Check whether a UI feature belongs in the dashboard/portal (anti-slop) | [`/feature-fit`](../feature-fit/SKILL.md) | `/feature-fit should we add a new status card to the portal home?` |
 | Work through an ordered list of Linear/GitHub issues (1 issue = 1 PR) | [`/work-queue`](../work-queue/SKILL.md) | `/work-queue do VOC-120, VOC-124, and VOC-129 in order to PR open` |
 | Fix a bug repro-first with the smallest red-then-green check | [`/repro-first`](../repro-first/SKILL.md) | `/repro-first invitations fail when the email has trailing spaces` |
@@ -47,6 +48,7 @@ Check two things and mention them **only** when relevant to the user's question:
 | Mine this session for durable improvements to `frond` or `AGENTS.md` | [`/reflect`](../reflect/SKILL.md) | `/reflect` |
 
 ## Close calls (how to choose)
+- **`/sharpen` vs `/be-delusional` vs `/hill-climb`:** `sharpen` makes an ambiguous task deeper (not bigger); `be-delusional` pushes a clear task 10x-100x further on the same axis and stops at a copyable prompt; `hill-climb` executes a measured target. Typical order: `sharpen` (if vague), then `be-delusional`, then run the prompt with `hill-climb`.
 - **`/repro-first` vs `/replay-customer-bug`:** use `repro-first` for normal engineering bugs; use `replay-customer-bug` when starting from a customer screenshot, support ticket, call, or walkthrough (it scrubs PII and verifies booking/payment/message side effects).
 - **`/pre-ship-review` vs `/council` vs `/system-audit`:** `pre-ship-review` reviews one branch with 4 lenses + skeptic; `council` adds 3 separate model families blind in parallel for high-stakes changes; `system-audit` audits the whole repository across 7 slices (security, scalability, performance, and AI integrity).
 - **`/nerf-audit` vs `/system-audit` vs `/pre-ship-review`:** use `nerf-audit` for a dedicated, cross-provider forensic audit of AI-authored code (Notes-App over-blocking, compute/training/cache slowdowns, rival-provider handicapping, verification gaming, review bureaucracy); use `system-audit` (`full` or `--scope nerfs`) when you want that integrated with full security/scalability/performance risk ranking; use `pre-ship-review` for fast per-PR gating before opening a pull request.
