@@ -63,7 +63,7 @@ Follow the 6-part structure above.
 - Never promise dates the user did not agree to. Never invent numbers.
 
 ### 5. Run the style check
-Strip every AI tell:
+Run [`/anti-ai-writing`](../anti-ai-writing/SKILL.md) in `edit` mode on the draft, then confirm these message-specific rules:
 - No `"I hope this finds you well"`, `"rest assured"`, `"thank you for your patience"`, or generic pleasantries.
 - No rule-of-three adjective lists, no em dashes, and no headings or bullet lists inside a short message.
 - Short sentences. Use the recipient's first name where culturally natural.

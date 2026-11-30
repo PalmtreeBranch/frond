@@ -67,6 +67,7 @@ Load and follow the matching sibling skill whenever a trigger hits:
 | Cross-provider forensic audit for silent nerfs, Notes-App over-blocking, compute/cache walls, provider handicapping, or check gaming | [`../nerf-audit/SKILL.md`](../nerf-audit/SKILL.md) |
 | Ready to merge a PR, wait for green CI, release, or verify live in production | [`../land-pr/SKILL.md`](../land-pr/SKILL.md) |
 | Drafting an email, SMS, or chat update to a customer, partner, or colleague | [`../stakeholder-reply/SKILL.md`](../stakeholder-reply/SKILL.md) |
+| Drafting, humanizing, or auditing reader-facing prose (posts, emails, landing pages, docs, PR descriptions) | [`../anti-ai-writing/SKILL.md`](../anti-ai-writing/SKILL.md) |
 | Corrected by the user, a reviewer, or CI on a repeatable mistake | [`../correction-loop/SKILL.md`](../correction-loop/SKILL.md) |
 | Wrapping up a long or bumpy session and capturing durable skill improvements | [`../reflect/SKILL.md`](../reflect/SKILL.md) |
 
