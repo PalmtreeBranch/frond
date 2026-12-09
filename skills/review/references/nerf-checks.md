@@ -22,16 +22,15 @@ Cadence for dedicated audits: run one on any branch that touches the surfaces ab
 Before inspecting code, identify which provider or model authored the target diff, branch, or subsystem:
 
 1. **Detect authoring provider(s)** from committed metadata and user input:
-   - Git branch prefixes (for example `claude/*`, `codex/*`, `gemini/*`, `cursor/*`, `copilot/*`)
+   - Git branch prefixes (for example `claude/*`, `codex/*`, `gemini/*`, `grok/*`, `muse/*`, `cursor/*`, `copilot/*`)
    - Commit trailers and authors (`Co-Authored-By`, `Signed-off-by`, commit message tags, PR body reviewer/author lines)
    - PR metadata or explicit user statement (if authorship is mixed or unrecorded, inspect `git log --format="%h %an %s" <base>..<head>` per touched file and record mixed/unknown honestly)
 2. **Select an auditor from a different model family** than the dominant author:
-   - Claude-authored code -> audit with Gemini or OpenAI/Codex (or another non-Anthropic family)
-   - Codex/OpenAI-authored code -> audit with Claude or Gemini (or another non-OpenAI family)
-   - Gemini-authored code -> audit with Codex/OpenAI or Claude (or another non-Google family)
+   - Any family works as auditor if it differs from the author's family: Claude (Anthropic), GPT/Codex (OpenAI), Gemini (Google), Grok (xAI), Muse, or another vendor.
+   - For example, Claude-authored code -> Gemini, GPT, or Grok; GPT/Codex-authored code -> Claude, Gemini, or Grok; Gemini-authored code -> Claude, GPT, or Muse.
    - Mixed-provider code -> audit each provider's touched files from a different family, or assign a third independent family
 3. **Apply runtime routing rules:**
-   - **Multi-provider runtimes (`t3-code`, `cursor`, `opencode`, `copilot`, `windsurf`):** resolve the cross-provider auditor automatically from `~/.config/frond/models.md` (`nerf-audit-model: cross-provider` plus the configured family mapping). Never route to a provider that bills outside the user's active subscription without explicit approval.
+   - **Multi-provider runtimes (`t3-code`, `cursor`, `opencode`, `copilot`, `windsurf`):** resolve the cross-provider auditor automatically from `~/.config/frond/models.md` (`nerf-audit-mode: cross-provider` plus the matching `nerf-audit-for-<author family>` route). Never route to a provider that bills outside the user's active subscription without explicit approval.
    - **Single-family runtimes (`claude-code`, `antigravity`, `codex`, `gemini-cli`):** check whether the active runtime's model family matches the target code's authoring provider.
      - If they **differ**, proceed and state the cross-provider pairing in one line (for example: `Author: claude | Auditor: gemini (cross-provider satisfied)`).
      - If they **match** (same-provider self-audit), **stop before running the audit**. Explicitly warn the user that same-provider self-auditing has blind spots and cannot satisfy the cross-provider rule, name the authoring provider found in git/PR history, and recommend running `/review nerf` from a different provider or multi-provider runtime. Proceed with a clearly flagged **`[SAME-PROVIDER BEST-EFFORT - NOT CROSS-PROVIDER VERIFIED]`** pass only if the user explicitly opts in.

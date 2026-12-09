@@ -60,8 +60,7 @@ Before touching a single file:
    - Shallow forwarding layers failing the **Deletion Test**
    - Circular dependencies or upward cross-layer imports
    - Scattered config, env, or business constants violating Single Source of Truth
-3. **Rank candidate batches** by:
-   `Priority = (Entropy Removed x Churn Frequency x Locality Gain) / Blast Radius`
+3. **Rank candidate batches** by how much duplication they remove in high-churn code while the change stays local, weighed against blast radius:
    - Put small, high-churn, low-blast-radius consolidations at the top.
    - Move any item requiring a product call, schema/API breaking change, or multi-day redesign into a **Pending Decisions** table (never guess or force it into an automated batch).
 4. **Output the Entropy Map** (concise table: `Batch ID | Entropy Pattern | Canonical Target | Callers to Migrate | Files Deleted | Risk | Est. Diff Size`). If invoked with `--plan`, stop here.

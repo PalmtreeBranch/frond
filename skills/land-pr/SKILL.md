@@ -33,7 +33,7 @@ Read these from the repo's `AGENTS.md`, `.github/workflows/`, or `~/.config/fron
 - **Live proof method:** deploy provider API (Vercel, Railway, Fly, Render, etc.), a health endpoint returning the commit SHA, or both.
 - **Optional smoke checks:** URLs that must return `200`, or a short post-deploy check command.
 - **Migration command (optional):** e.g. `supabase db push`, with its dry-run form. Applied after merge only when the user asked or the standing authority lists it.
-- **CI round limit:** default `2` pushes (the initial push plus at most one fix push).
+- **CI round limit:** default `2` fix pushes. Each push that fixes a failure this PR caused is one round; re-runs of flaky jobs and base-branch merges are not.
 - **Cleanup policy:** delete remote + local branch after merge, and remove the worktree only if this session created it and it is clean.
 
 ---

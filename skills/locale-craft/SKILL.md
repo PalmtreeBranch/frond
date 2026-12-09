@@ -58,7 +58,7 @@ A broken placeholder is a runtime crash, not a copy nit. Verify every modified c
 
 When working in a multi-language repo, other `frond` skills pull a short **Locale Context Block** from `locale-craft`:
 
-- **For [`/beta-testers`](../beta-testers/SKILL.md):** assign at least 2 of the 10 personas to non-default locales (especially the longest-string locale, such as `de`, `fi`, `nl`, or `fr`) to catch clipped buttons at `390x844`, untranslated keys, mixed-language screens, wrong date/currency formats, and unnatural copy.
+- **For [`/beta-testers`](../beta-testers/SKILL.md):** assign at least 2 personas (or 1 when `N < 5`) to non-default locales (especially the longest-string locale, such as `de`, `fi`, `nl`, or `fr`) to catch clipped buttons at `390x844`, untranslated keys, mixed-language screens, wrong date/currency formats, and unnatural copy.
 - **For [`/feature-fit`](../feature-fit/SKILL.md):** test proposed nav labels, tab names, and dashboard button copy in the **longest** supported locale before approving a placement. A tight 5-tab bar that fits in English often overflows in German or Finnish.
 - **For [`/frond-mode`](../frond-mode/SKILL.md) / writing style:** adapt plain-language writing discipline to the active language (for example, English ASD-STE100, Swedish *klarspråk*, plain direct Dutch/German/French) instead of forcing English idioms into another language.
 

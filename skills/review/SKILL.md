@@ -61,7 +61,7 @@ The reviewer returns findings (`severity: blocker|major|minor`, `title`, `eviden
 
 ## Council: three families, blind
 
-1. **Seats.** Read `~/.config/frond/models.md` (or the repo's orchestration rules) and pick three distinct model families plus one stand-in. Never bill outside the user's subscription without approval. On a single-family runtime, say so and ask whether to run a single-family panel or switch runtimes. Announce the seats in one line, because each seat spends quota.
+1. **Seats.** Read `~/.config/frond/models.md` (or the repo's orchestration rules) and pick three distinct model families plus one stand-in. Never bill outside the user's subscription without approval. On a single-family runtime, say so. If `council-mode: single-family-fallback` is set, run the single-family panel and label it as such; otherwise ask whether to run it or switch runtimes. Announce the seats in one line, because each seat spends quota.
 2. **Parity.** Every seat gets the same diff, intent, file access, and context budget. Never summarize or truncate context for one provider and not another. No provider is sole judge or tie-breaker; you verify every finding against `head`.
 3. **Round 1.** Launch all seats in one turn, read-only, with the same brief as a standard reviewer plus: `Council review of <change>, round <n>, seat <family>. Read-only.` Each seat ends with `VERDICT: APPROVE` (no blocker or major survives) or `VERDICT: BLOCK`. No seat sees another's output.
 4. **Merge.** Number the merged list `cross:0..n`. Two findings merge only when they describe the same wrong outcome on the same path. Keep which seats raised each one and the highest severity.

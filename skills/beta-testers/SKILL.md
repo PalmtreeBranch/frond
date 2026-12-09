@@ -16,12 +16,12 @@ Both the **persona count** and the **tester model** are configurable per run (in
 | Setting | Default | Prompt examples | `~/.config/frond/models.md` key |
 | --- | --- | --- | --- |
 | **Persona count (`N`)** | `10` | `5 personas`, `--count 3`, `15 testers` | `beta-tester-count: 10` |
-| **Tester model** | `balanced` (middle tier) | `--model balanced`, `--model light`, `--model deep`, `--model opus`, `--model haiku` | `beta-tester-model: balanced` |
+| **Tester model** | `balanced` (middle tier) | `--model balanced`, `--model light`, `--model deep`, `--model <model slug>` | `beta-tester-model: balanced` |
 | **Verifier / coordinator** | Parent session model (`inherit`) | `--verifier inherit` | `beta-tester-verifier: inherit` |
 
 ### Model tiers for tester subagents
 Resolve the tester model from the user's request first, then `~/.config/frond/models.md`, then the default **`balanced`** tier:
-- **`balanced` (default (middle tier):** best speed/cost/quality tradeoff for running 10 parallel UI testers (for example: Claude Sonnet, Gemini Flash, or the active platform's mid-tier model) see the tier table in [`../../docs/harness.md`](../../docs/harness.md)).
+- **`balanced` (default, middle tier):**** best speed/cost/quality tradeoff for running 10 parallel UI testers (the active runtime's mid-tier model, whatever the family; see the tier table in [`../../docs/harness.md`](../../docs/harness.md)).
 - **`light` (fast / cheap):** Haiku, Flash-Lite, or mini-class models; good for quick sweeps or large `15-20` persona runs.
 - **`deep` (flagship / extensive):** Opus, Pro, or high-reasoning models; best for subtle UX, accessibility, complex multi-step flows, or smaller high-stakes panels.
 - **Explicit model or mixed panel:** users may pass any exact model slug supported by their runtime (never route outside the user's active subscription), or ask for a mixed panel (for example, `8 on balanced, 2 on deep`).
@@ -37,7 +37,7 @@ Always state the chosen `count`, `model`, and batching plan in one line before l
 
 ## Workflow
 
-Open a checklist with these five phases before spawning anything:
+The five phases run in this order:
 1. Context, config & target setup
 2. Cast `N` personas (default 10)
 3. Parallel live testing

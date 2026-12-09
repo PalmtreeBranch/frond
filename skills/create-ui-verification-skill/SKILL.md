@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Create a UI verification skill
 
-Generate a project-local `verify-<app>` skill (under `.agents/skills/verify-<app>/` or `.cursor/skills/verify-<app>/`, matching the repo's convention) so any future agent (and [`/beta-testers`](../beta-testers/SKILL.md)) can launch, health-check, drive, audit, and tear down the real web application safely.
+Generate a project-local `verify-<app>` skill (under `.agents/skills/verify-<app>/`, `.claude/skills/verify-<app>/`, or `.cursor/skills/verify-<app>/`, matching the repo's convention; `.agents/skills/` when several runtimes share the repo) so any future agent (and [`/beta-testers`](../beta-testers/SKILL.md)) can launch, health-check, drive, audit, and tear down the real web application safely.
 
 Write the generated skill for a cold agent mid-task, not for a human tutorial. Leave zero placeholders.
 

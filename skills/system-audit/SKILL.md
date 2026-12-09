@@ -21,9 +21,9 @@ Both the audit scope and the two model tiers are configurable per run or in `~/.
 | Setting | Default | Prompt examples | `~/.config/frond/models.md` key |
 | --- | --- | --- | --- |
 | **Scope** | `full` (all 7 areas) | `--scope diff`, `--scope security`, `--scope perf`, `--scope nerfs`, `--scope ai-integrity`, `--scope app/api` | - |
-| **Explorer model** | `balanced` (mid-tier / fast) | `--explorers light`, `--explorers sonnet` | `audit-explorer-model: balanced` |
-| **Chief Auditor model** | `deep` (strongest security/reasoning model; cross-provider preferred) | `--chief opus`, `--chief gemini-carbon`, `--chief pro` | `audit-chief-model: deep` |
-| **Nerf / Slice 7 auditor** | `cross-provider` (different model family from dominant code author) | `--nerf-auditor codex`, `--nerf-auditor gemini` | `nerf-audit-model: cross-provider` |
+| **Explorer model** | `balanced` (mid-tier / fast) | `--explorers light`, `--explorers <model slug>` | `audit-explorer-model: balanced` |
+| **Chief Auditor model** | `deep` (strongest security/reasoning model; cross-provider preferred) | `--chief deep`, `--chief <model slug>` | `audit-chief-model: deep` |
+| **Nerf / Slice 7 auditor** | `cross-provider` (different model family from dominant code author) | `--nerf-auditor gpt`, `--nerf-auditor gemini`, `--nerf-auditor grok` | `nerf-audit-mode: cross-provider` (route in `nerf-audit-for-<author family>`) |
 
 Always state the scope, detected dominant authoring provider(s), explorer model, Slice 7 auditor, and Chief Auditor model in one line before launching subagents.
 
@@ -70,7 +70,7 @@ The audit is done when every active risk area below has been covered by an explo
 ### Phase 1: Map system, authorship & choose risk areas
 
 1. Record the audited branch, full committed `HEAD` SHA (`git rev-parse HEAD`), and dominant authoring provider(s) from branch names, commit trailers/co-authors, PR metadata, or user input.
-2. Spend 1-2 minutes mapping the repo layout: entry points (`app/`, `api/`, `routes/`, `workers/`), database/migrations/RLS, auth/middleware, external/AI providers, prompt/guard layers, ML/training/inference pipelines, queues/crons, and deploy config (`vercel.json`, `Dockerfile`, `fly.toml`, etc.).
+2. Map the repo layout briefly, because the map only feeds Phase 2: entry points (`app/`, `api/`, `routes/`, `workers/`), database/migrations/RLS, auth/middleware, external/AI providers, prompt/guard layers, ML/training/inference pipelines, queues/crons, and deploy config (`vercel.json`, `Dockerfile`, `fly.toml`, etc.).
 3. Select the active risk areas (all 7 for `full`, or the subset matching `--scope`). These are what must be covered, not a fixed set of roles:
    - **Slice 1: Auth, Tenancy & Access Boundaries:** route/action auth inventory (who can call what), RLS vs service-role bypasses, role checks (`viewer`/`member`/`owner`/`admin`), IDOR, OAuth/session/MFA boundaries.
    - **Slice 2: Input, Abuse, Secrets & Cost Burn:** webhook signature/timing-safe checks, rate limiters (fail-open vs fail-closed, per-instance vs shared), unauthenticated spend/bot paths, validation/body-size limits, secret storage/rotation, XSS/CSP/SSRF, and outbound prompt/guard filters that silently strip legitimate authenticated user data.
