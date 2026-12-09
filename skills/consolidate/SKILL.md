@@ -73,7 +73,7 @@ Before touching a single file:
 Execute up to `--batches N` independent batches. Always start each batch on a fresh branch/worktree from the latest integration branch (`origin/main`):
 
 ### Step 1: Semantic Equivalence & Blast-Radius check
-- Read every implementation and caller in full (use [`../blast-radius/SKILL.md`](../blast-radius/SKILL.md) for non-grep links: DB columns, JSON payloads, webhooks, queues, feature flags).
+- Read every implementation and caller in full (use [`/review narrow`](../review/SKILL.md) for non-grep links: DB columns, JSON payloads, webhooks, queues, feature flags).
 - List every behavioral difference between the duplicate paths.
   - If a difference is a real caller requirement, support it cleanly in the canonical interface or keep the concepts separate (abort the merge and record why).
   - Apply the **Deletion Test** to confirm the target interface is genuinely deeper and simpler than what it replaces.
@@ -90,8 +90,7 @@ Execute up to `--batches N` independent batches. Always start each batch on a fr
 
 ### Step 4: Independent review & anti-regression lock
 - Run fast affected tests, typecheck, and lint.
-- Run [`../pre-ship-review/SKILL.md`](../pre-ship-review/SKILL.md) when user-facing behavior, state writes, bookings, billing, or notifications are touched.
-- If the batch touches outbound guards, denylists, prompt builders/`cache_control`, model routers, or ML/inference paths, run cross-provider [`../nerf-audit/SKILL.md`](../nerf-audit/SKILL.md) to confirm consolidation did not widen a blocklist or bust a cache.
+- Run [`../review/SKILL.md`](../review/SKILL.md) when user-facing behavior, state writes, bookings, billing, or notifications are touched. If the batch touches outbound guards, denylists, prompt builders/`cache_control`, model routers, or ML/inference paths, the review applies its nerf checks to confirm consolidation did not widen a blocklist or bust a cache.
 - Add a structural anti-regression rule via [`../correction-loop/SKILL.md`](../correction-loop/SKILL.md) (type narrowing, `no-restricted-imports`, cycle check, or domain test) with a real red-without-fix check.
 
 ### Step 5: Ship small & record

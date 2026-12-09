@@ -27,7 +27,7 @@ Configure `frond`'s per-role models and defaults in `~/.config/frond/models.md` 
    - **Never write a model slug that is unavailable in this runtime** and **never select a route that bills paid overage credits outside the user's active subscription** without explicit confirmation.
    - Respect provider boundaries:
      - Single-family runtimes (**`claude-code`**, **`antigravity`**, **`gemini-cli`**, **`codex`**): only write models from that vendor; set `council-mode: single-family-fallback` and `nerf-audit-mode: single-family-warn`.
-     - Multi-provider runtimes (**`t3-code`**, **`cursor`**, **`opencode`**, **`copilot`**, **`windsurf`**): allow 3 distinct model families for `/council` and cross-provider auditor routes (`nerf-audit-mode: cross-provider` plus `nerf-audit-for-claude`, `nerf-audit-for-codex`, `nerf-audit-for-gemini`) only across providers actually included in the user's active plan/keys. Never write private instance IDs, account emails, or API keys into any repo.
+     - Multi-provider runtimes (**`t3-code`**, **`cursor`**, **`opencode`**, **`copilot`**, **`windsurf`**): allow 3 distinct model families for `/review council` and cross-provider auditor routes (`nerf-audit-mode: cross-provider` plus `nerf-audit-for-claude`, `nerf-audit-for-codex`, `nerf-audit-for-gemini`) only across providers actually included in the user's active plan/keys. Never write private instance IDs, account emails, or API keys into any repo.
 
 ## Step 2: Load existing `~/.config/frond/models.md`
 
@@ -40,14 +40,14 @@ Configure `frond`'s per-role models and defaults in `~/.config/frond/models.md` 
 Use structured multiple-choice questions (`ask_question` / `AskQuestion` / `AskUserQuestion`); keep it to 2-3 quick questions:
 
 1. **Budget preset for `<active-runtime>`:**
-   - `balanced` **(Recommended)**: mid-tier models for parallel explorers (`beta-testers`, `system-audit` explorers) and flagship model for verification/Chief Auditor (`system-audit` chief, `pre-ship-review` skeptic, `council`).
+   - `balanced` **(Recommended)**: mid-tier models for parallel explorers (`beta-testers`, `system-audit` explorers) and flagship model for verification/Chief Auditor (`system-audit` chief, `review` council seats).
    - `light`: cheapest/fastest models across parallel workers to save quota.
    - `deep`: flagship models everywhere for maximum rigor.
    - `custom`: pick each role individually from the detected models in this runtime.
 2. **Default `beta-testers` panel size (`## shared`):**
    - `10` **(Recommended)**, `5` (fast PR checks), or custom `N`.
 3. **Council and cross-provider audit handling for `<active-runtime>`:**
-   - **Multi-provider runtime (`t3-code`, `cursor`, `opencode`, `copilot`, `windsurf`):** choose 3 distinct model families + 1 stand-in for `/council`, and map cross-provider nerf auditors (`nerf-audit-for-claude`, `nerf-audit-for-codex`, `nerf-audit-for-gemini`) so every authoring provider is audited by a different family from the detected catalog.
+   - **Multi-provider runtime (`t3-code`, `cursor`, `opencode`, `copilot`, `windsurf`):** choose 3 distinct model families + 1 stand-in for `/review council`, and map cross-provider nerf auditors (`nerf-audit-for-claude`, `nerf-audit-for-codex`, `nerf-audit-for-gemini`) so every authoring provider is audited by a different family from the detected catalog.
    - **Single-family runtime (`antigravity`, `claude-code`, `codex`, `gemini-cli`):** set `council-mode: single-family-fallback` and `nerf-audit-mode: single-family-warn` (with a clear note that same-provider self-audits trigger a warning and true cross-provider audits run from another provider or multi-provider runtime like `t3-code`, `opencode`, or `cursor`) so skills never call an unavailable vendor slug.
 
 ## Step 4: Write `~/.config/frond/models.md` idempotently
