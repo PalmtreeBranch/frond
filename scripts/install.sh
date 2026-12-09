@@ -78,6 +78,9 @@ case "$TARGET" in
   agents)
     link_skills "$HOME/.agents/skills"
     ;;
+  grok)
+    link_skills "$HOME/.grok/skills"
+    ;;
   all)
     link_dir "$HOME/.gemini/config/plugins/frond"
     [ -d "$HOME/.cursor" ] && link_dir "$HOME/.cursor/plugins/frond" || true
@@ -88,9 +91,10 @@ case "$TARGET" in
     [ -d "$HOME/.codeium/windsurf" ] && link_skills "$HOME/.codeium/windsurf/skills" || true
     [ -d "$HOME/.gemini" ] && link_skills "$HOME/.gemini/skills" || true
     [ -d "$HOME/.agents" ] && link_skills "$HOME/.agents/skills" || true
+    [ -d "$HOME/.grok" ] && link_skills "$HOME/.grok/skills" || true
     ;;
   *)
-    echo "Usage: $0 [all|antigravity|cursor|claude|codex|opencode|copilot|windsurf|gemini-cli|agents]" >&2
+    echo "Usage: $0 [all|antigravity|cursor|claude|codex|opencode|copilot|windsurf|gemini-cli|agents|grok]" >&2
     exit 1
     ;;
 esac

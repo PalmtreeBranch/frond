@@ -52,6 +52,8 @@ Or link one tool at a time:
 ~/Developer/frond/scripts/install.sh copilot      # ~/.copilot/skills/*
 ~/Developer/frond/scripts/install.sh windsurf     # ~/.codeium/windsurf/skills/*
 ~/Developer/frond/scripts/install.sh gemini-cli   # ~/.gemini/skills/*
+~/Developer/frond/scripts/install.sh grok         # ~/.grok/skills/*
+~/Developer/frond/scripts/install.sh agents       # ~/.agents/skills/* (shared path many other runtimes read)
 ```
 
 2. Run [`/setup-frond`](./skills/setup-frond/SKILL.md) inside each tool you use. It detects only the models available in that runtime and saves them to its own section in `~/.config/frond/models.md` (`## antigravity`, `## claude-code`, `## cursor`, `## codex`, `## t3-code`, `## opencode`, `## copilot`, `## windsurf`, `## gemini-cli`, or any custom runtime name) so your Claude Code setup never clobbers your OpenCode, T3 Code, or Cursor setup.

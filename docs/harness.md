@@ -19,7 +19,7 @@ The skills must work the same whatever model runs them: Claude (Anthropic), GPT 
 | Live UI testing (`beta-testers`) | Project `verify-*` CLI, Playwright script, or `browser` subagent | Project `verify-*` CLI, Playwright, or browser MCP | Project `verify-*` CLI or Playwright via `Bash` | Project `verify-*` CLI or Playwright via shell | Project `verify-*` CLI, Playwright, or browser MCP |
 | Structured user choice | `ask_question` | `AskQuestion` | `AskUserQuestion` (plain text in `-p` mode) | Plain text concise choice list | Native question tool or plain text choice list |
 | Task checklist | `update_steps` | Todolist tool | `TodoWrite` | Plan / checklist in reply | Native todo tool or checklist in reply |
-| Skill discovery path | `~/.gemini/config/plugins/frond` or `.agents/skills/` | `~/.cursor/plugins/frond` or `.cursor/skills/` | `~/.claude/skills/` or `.claude/skills/` | `~/.codex/skills/` or `.agents/skills/` | `~/.config/opencode/skills/`, `~/.copilot/skills/`, `~/.codeium/windsurf/skills/`, `~/.gemini/skills/`, or `.agents/skills/` (the shared path most other runtimes, including Grok and Muse tools, read) |
+| Skill discovery path | `~/.gemini/config/plugins/frond` or `.agents/skills/` | `~/.cursor/plugins/frond` or `.cursor/skills/` | `~/.claude/skills/` or `.claude/skills/` | `~/.codex/skills/` or `.agents/skills/` | `~/.config/opencode/skills/`, `~/.copilot/skills/`, `~/.codeium/windsurf/skills/`, `~/.gemini/skills/`, `~/.grok/skills/` (Grok CLI, which also reads `~/.claude/skills/`), or `.agents/skills/` (the shared path most other runtimes read) |
 
 ## Model configuration (`~/.config/frond/models.md`)
 
