@@ -1,9 +1,14 @@
 # Playbook: Ship queue
 
-Copy these steps into your checklist first. Keep scope tight and one issue per branch.
+**Goal:** every item in the list reaches the agreed done level, one issue per branch and one branch per PR.
 
-1. **Parse & display queue:** Run [`../../work-queue/SKILL.md`](../../work-queue/SKILL.md) to map every item to an issue (searching before creating), preserve scope notes verbatim, and display the initial status table.
-2. **Execute in safe order:** Run dependent or same-file items sequentially from the latest base; parallelize independent items in isolated worktrees up to the configured limit. Prepend `Read <path>/worker.md before anything else.` to every subagent kickoff.
-3. **Apply per-item gates:** Run fast affected checks + [`../../comment-cleanup/SKILL.md`](../../comment-cleanup/SKILL.md), plus `feature-fit`, `beta-testers`, `pre-ship-review`, or `council` whenever the item hits project risk rules. Trigger a focused cross-provider [`../../nerf-audit/SKILL.md`](../../nerf-audit/SKILL.md) only when an item touches a high-nerf surface (outbound filters/denylists, prompt builders/`cache_control`, model routers/harnesses, ML/inference/training configs, or CI check scripts); never add it as a blanket gate on routine queue items.
-4. **Land to target done level:** Hand ready PRs to [`../../land-pr/SKILL.md`](../../land-pr/SKILL.md) (respecting the 2-round CI cap and SHA-pinned merge). Never stall independent items when one item blocks.
-5. **Communicate & capture lessons:** Draft customer/team updates via [`../../stakeholder-reply/SKILL.md`](../../stakeholder-reply/SKILL.md) for any waiting stakeholder (never send unapproved). After a long run, offer [`../../reflect/SKILL.md`](../../reflect/SKILL.md) if recurring friction appeared.
+**Done when:**
+- Every item maps to an issue (search before creating), with the user's scope notes kept word for word.
+- One live status table shows each item's state.
+- Each item reached the done level, or is reported as blocked with the exact reason, and no blocked item stalled the independent ones.
+
+**Skills that usually help:**
+- [`/work-queue`](../../work-queue/SKILL.md) runs the queue. Run dependent or same-file items in order from the latest base; run independent items in parallel worktrees, each subagent brief starting with `Read <path>/worker.md before anything else.`
+- Per item, only when its risk calls for it: [`/feature-fit`](../../feature-fit/SKILL.md), [`/beta-testers`](../../beta-testers/SKILL.md), or [`/review`](../../review/SKILL.md). Do not add reviews as a blanket gate on routine items.
+- [`/land-pr`](../../land-pr/SKILL.md) to land each ready PR; [`/stakeholder-reply`](../../stakeholder-reply/SKILL.md) to draft updates for anyone waiting (never sent without a yes).
+- After a long run with recurring friction: [`/correction-loop reflect`](../../correction-loop/SKILL.md).

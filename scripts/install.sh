@@ -20,6 +20,20 @@ link_dir() {
 link_skills() {
   local skills_root="$1"
   mkdir -p "$skills_root"
+  # Remove links to frond skills that were renamed or merged away.
+  for existing in "$skills_root"/*; do
+    [ -L "$existing" ] || continue
+    local target
+    target="$(readlink "$existing")"
+    case "$target" in
+      "$REPO_DIR"/skills/*)
+        if [ ! -e "$target" ]; then
+          rm "$existing"
+          echo "removed stale skill link: $existing"
+        fi
+        ;;
+    esac
+  done
   for skill_dir in "$REPO_DIR"/skills/*; do
     [ -d "$skill_dir" ] || continue
     local name

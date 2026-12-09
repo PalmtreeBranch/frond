@@ -1,18 +1,19 @@
 # Playbook: Feature
 
-Copy these steps into your checklist first. You own the design, verification, and final diff.
+**Goal:** the smallest change that delivers the user outcome, with no new surface it does not earn.
 
-1. **Ground before writing (Grounding Receipt):** Read the project manifest (`package.json`, `pyproject.toml`, etc.) and record exact versions of every library this task touches. Verify every external API, SDK call, or CLI flag against docs, MCP docs, or installed dependency source; if a feature cannot be verified in docs or source, stop and tell the user rather than guessing from memory.
-2. **Value, sharpen & UI anti-slop gate:**
-   - Restate the user goal and smallest change in 2 lines. If business impact or timing is uncertain, run [`../../business-value/SKILL.md`](../../business-value/SKILL.md). If scope is ambiguous, run [`../../sharpen/SKILL.md`](../../sharpen/SKILL.md).
-   - If visible UI changes, run [`../../feature-fit/SKILL.md`](../../feature-fit/SKILL.md) before writing UI code. Pause if the verdict is `CUT`, `DEFAULT`, or a different placement than asked.
-3. **Signed plan (<25 lines, before editing non-trivial changes):** State concisely:
-   - **Data shape & defaults:** types/state first; prefer smart code defaults over new toggles.
-   - **Files to touch** AND **files promised NOT to touch**.
-   - **Exact verification checks** at the end and what "pass" looks like.
-   - **Re-plan trigger** (for example: a verification step fails twice or a missing API appears).
-   - **One hidden risk** the user might not see.
-4. **Implement cleanly:** Stay strictly inside the approved file list. If the app has multiple locales, write native copy and check ICU/length safety via [`../../locale-craft/SKILL.md`](../../locale-craft/SKILL.md).
-5. **Prove it works (Receipt Table):** Run fast affected checks + lint. For UI changes, verify on desktop and `390x844` mobile (`verify-<app>` or [`../../beta-testers/SKILL.md`](../../beta-testers/SKILL.md)). Output a Receipt Table (`Check | Result | Evidence`). A row with no evidence did not happen.
-6. **Clean & review:** Run [`../../comment-cleanup/SKILL.md`](../../comment-cleanup/SKILL.md). For consequential changes (guest/user answers, bookings, billing, auth, state writes), run [`../../pre-ship-review/SKILL.md`](../../pre-ship-review/SKILL.md) or [`../../council/SKILL.md`](../../council/SKILL.md) on the committed branch (or [`../../system-audit/SKILL.md`](../../system-audit/SKILL.md) `--scope diff` for a fast security sweep). If the diff touches a **high-nerf surface** (outbound filters/regex guards/denylists, prompt builders or `cache_control`, model routers/fallback harnesses/eval runners, local-LM/ML inference/training/ONNX/thread/buffer configs, or CI check/mutation scripts), also run a focused cross-provider [`../../nerf-audit/SKILL.md`](../../nerf-audit/SKILL.md) on the branch; skip standalone `/nerf-audit` on routine UI/CRUD diffs.
-7. **Open PR & deliver:** Open a ready PR (under 40 lines per `worker.md`) with the Receipt Table. Hand off to [`../../land-pr/SKILL.md`](../../land-pr/SKILL.md) if the user asked to merge or ship.
+**Done when:**
+- Every external API, SDK call, or CLI flag the change uses is checked against docs or installed source, with versions from the manifest. If one cannot be verified, stop and say so rather than guess.
+- For a non-trivial change, a short plan (under 25 lines) was stated before editing: data shape and defaults, files to touch and files promised not to touch, the checks that prove it, and one hidden risk.
+- The change is proven by a Receipt Table (`Check | Result | Evidence`): fast affected checks and lint, plus desktop and `390x844` mobile for visible UI.
+- The PR is open, ready, and under 40 lines of body (see `worker.md`).
+
+**Skills that usually help:**
+- Value or timing is unclear: [`/business-value`](../../business-value/SKILL.md). Scope is vague: [`/sharpen`](../../sharpen/SKILL.md).
+- Visible UI changes: [`/feature-fit`](../../feature-fit/SKILL.md) before writing UI code. If the verdict is `CUT`, `DEFAULT`, or a different placement than asked, check with the user first, because building the wrong surface is the expensive mistake.
+- Multiple locales: [`/locale-craft`](../../locale-craft/SKILL.md).
+- Live UI proof: the repo's `verify-<app>` skill or [`/beta-testers`](../../beta-testers/SKILL.md).
+- Before the PR: [`/comment-cleanup`](../../comment-cleanup/SKILL.md). For guest or user answers, bookings, billing, auth, or state writes: [`/review`](../../review/SKILL.md) on the committed branch (`council` depth for auth, billing, tenancy, or migrations).
+- The user asked to merge or ship: [`/land-pr`](../../land-pr/SKILL.md).
+
+**Order that matters:** verify APIs and run feature-fit before writing code; commit before review.
