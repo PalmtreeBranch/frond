@@ -30,6 +30,7 @@ One line per action: the action, then its conditions. Keep it short and concrete
 
 These stay behind a yes in the current turn, whatever the file says, because a wrong guess reaches a real person or cannot be undone:
 - Messages to customers, partners, colleagues, or the public (email, SMS, chat, posts).
+- Writes to live customer records (bookings, accounts, orders). Schema migrations are not records, so `apply-migrations` can be listed.
 - Force-pushes, bypassing branch protection, or editing CI rules to get a pass.
 - Deleting data, issues, or branches the agent did not create.
 - Purchases, billing changes, refunds, or moving money.

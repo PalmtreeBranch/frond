@@ -1,6 +1,6 @@
 ---
 name: setup-frond
-description: "Configure frond models and defaults for any active coding-agent runtime (Antigravity, Claude Code, Cursor, Codex, T3 Code, OpenCode, GitHub Copilot, Windsurf, Gemini CLI, or custom) and save them into per-runtime sections of ~/.config/frond/models.md without overwriting other runtimes. Safe to re-run in every tool you use. Use for /setup-frond, 'configure frond', or changing models/budgets for beta-testers, council, system-audit, nerf-audit, or strongman."
+description: "Configure frond models and defaults for any active coding-agent runtime (Antigravity, Claude Code, Cursor, Codex, T3 Code, OpenCode, GitHub Copilot, Windsurf, Gemini CLI, or custom) and save them into per-runtime sections of ~/.config/frond/models.md without overwriting other runtimes. Safe to re-run in every tool you use. Use for /setup-frond, 'configure frond', or changing models/budgets for beta-testers, review council, system-audit, review nerf, or strongman."
 ---
 
 # Setup frond
