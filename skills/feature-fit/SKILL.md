@@ -49,13 +49,17 @@ Score the proposal or diff against [`references/placement-rubric.md`](./referenc
    - **Orphaned surface**: a new page or widget with no clear entry point before it and no clear next step after it.
    - **Duplicate source of truth**: two screens that edit or show the same concept slightly differently.
    - **Template clutter**: unearned eyebrows, badges on every card, decorative numbering, subtitles that restate the title, or stacked banners/toasts.
+   - **Visual defaults**: gradient text, glow shadows, icon tiles above headings, nested cards, a modal where inline would work. Check each against [`references/slop-patterns.md`](./references/slop-patterns.md); the brief and the repo's design system win over that list.
+   - **Generic screen test**: could an unrelated product ship this screen unchanged? If yes, it is generic; the fix is the structure, not the polish.
 
 4. **Subtraction Gate**
    - What existing element, copy, toggle, or wrapper can be **deleted, merged, or simplified** in the same change so total cognitive load stays flat or goes down?
    - Default rule: if you add a top-level item, ask what comes out or merges.
+   - Count the target screen against the load thresholds and the 8-item checklist in [`references/placement-rubric.md`](./references/placement-rubric.md) (for example, 5 or fewer top-level nav items, 4 or fewer visible options per decision point). A count that rises needs a matching removal.
 
 5. **State & Surface Completeness Gate** (only if the feature survives Gates 1-4)
    - Verify the design accounts for: empty state (with a real next action), loading state, error recovery, mobile `390x844` layout, light + dark theme parity, and first-time user copy without jargon.
+   - Measure the rendered screen, not the JSX: contrast, measure, states, touch targets, motion, dark mode. Capture once per viewport and fix in one batch, per [`references/render-checks.md`](./references/render-checks.md).
    - If the app supports multiple locales, check proposed nav/tab/button labels against the **longest** target locale per [`../locale-craft/SKILL.md`](../locale-craft/SKILL.md) before approving tight layouts.
 
 ---

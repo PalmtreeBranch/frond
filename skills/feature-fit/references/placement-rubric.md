@@ -10,6 +10,7 @@
 | **Single source of truth** | One clear place to view and edit this concept | Second place that mirrors or conflicts with an existing page |
 | **Visual weight** | Matches the importance of the job (link < inline action < drawer < section < top-level nav) | Hero banner or top-level card for a secondary utility |
 | **Subtraction** | Net UI surface stays flat or shrinks | Pure addition with zero cleanup |
+| **Clutter budget** | Stays inside the numbers in "Load thresholds" below | Pushes any count past its limit without removing something |
 | **Mobile & states** | Clean at `390x844`; empty, loading, and error states defined | Desktop-only card; assumes happy-path populated data |
 
 ## Escalation ladder (cheapest surface first)
@@ -23,6 +24,39 @@ Always start at rung 1 and move down only when the rung above provably fails:
 5. **Replace an existing card/tab**: net-zero navigation growth.
 6. **New top-level nav item or dashboard card**: requires explicit proof of frequent, standalone user value.
 
+## Load thresholds (clutter budget)
+
+People hold about four items in working memory, so counts are the cheapest way to see overload before a screenshot does. Count what a user sees at one decision point on the target screen, before and after the change. These are starting defaults; if the app is already below a limit, the lower number is the budget.
+
+| Count | Good | Watch | Overloaded |
+| --- | --- | --- | --- |
+| Visible options at one decision point (buttons, tabs, menu items, filter chips) | 4 or fewer | 5 to 7: group them or disclose the rest | 8 or more: users skip, misclick or leave |
+| Actions in one view | 1 primary plus 1 to 2 secondary; the rest in a menu | 2 primaries | 3 or more primaries |
+| Top-level nav items | 5 or fewer | 6: merge before adding | 7 or more |
+| Summary cards in the first viewport of an overview page | 4 or fewer, one clearly leading | 5 to 6 | 7 or more |
+| Toggles visible in one settings group | 7 or fewer | 8 to 10: split the group | 11 or more |
+
+A change that moves any count from Good to Watch, or Watch to Overloaded, needs a matching removal in the same change (Subtraction gate).
+
+### Cognitive-load checklist (8 items)
+
+Answer yes or no for the target screen after the change. Count the noes.
+
+1. **Single focus:** the primary task completes without competing elements.
+2. **Chunking:** information comes in groups of 4 or fewer.
+3. **Grouping:** related items sit together (proximity, a shared border or background).
+4. **Hierarchy:** one element is clearly most important.
+5. **One decision at a time:** the user settles one choice before the next appears.
+6. **Minimal choices:** 4 or fewer visible options at each decision point.
+7. **Working memory:** the user need not remember a value from a previous screen to act on this one.
+8. **Progressive disclosure:** rare or advanced options stay hidden until asked for.
+
+| Noes | Load | Action |
+| --- | --- | --- |
+| 0 to 1 | Good | Proceed |
+| 2 to 3 | Watch | Fix the noes in the same change if cheap; note the rest |
+| 4 or more | Critical | Verdict is `REPLACE` or `CUT` until the noes drop |
+
 ---
 
 ## Pre-build output template
@@ -35,7 +69,8 @@ Always start at rung 1 and move down only when the rung above provably fails:
 
 ### Current surface check
 - **Existing related surfaces:** `<route/file>`: <what already lives there>
-- **Current clutter budget:** <e.g., 7 sidebar items, 5 overview cards>
+- **Current clutter budget:** <counts against the Load thresholds, e.g., 7 sidebar items (Overloaded), 5 overview cards (Watch)>
+- **Cognitive-load checklist:** <number of noes before and after, e.g., 3 -> 3>
 
 ### Placement comparison
 | Option | Where | Pros | Cons |
