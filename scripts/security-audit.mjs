@@ -70,7 +70,7 @@ const REQUIRED_SKILL_GUARDRAILS = [
     reason: 'must forbid testing against real customer data or paid side effects',
   },
   {
-    file: 'skills/replay-customer-bug/SKILL.md',
+    file: 'skills/repro-first/SKILL.md',
     mustMatch: /strip all personal data/i,
     reason: 'must require stripping customer PII before creating test fixtures',
   },
