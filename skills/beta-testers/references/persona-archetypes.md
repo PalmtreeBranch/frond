@@ -1,6 +1,6 @@
 # Persona archetypes for `/beta-testers`
 
-Cast **10 personas** by pairing each archetype below with a realistic user of **this specific app**. Adapt the user's job, language, and goal to match the repo you inspected in Phase 1.
+Cast **`N` personas** (default 10) by pairing each archetype below with a realistic user of **this specific app**. Adapt the user's job, language, and goal to match the repo you inspected in Phase 1.
 
 | # | Archetype | Viewport & Theme | Behavioral Habits | What They Catch |
 | --- | --- | --- | --- | --- |
@@ -32,6 +32,6 @@ Default is **`N = 10`** (all 10 core archetypes above). When the user requests a
 ## Casting rules
 
 - **Ground every persona in the product.** Example: for a B2B restaurant portal, Persona #1 is "Ingrid, 62, bakery owner who still prefers paper calendars and only opens the portal once a week to change holiday hours": not "Generic 62yo woman".
-- **When testing a targeted PR or feature**, keep all 10 archetypes but point all 10 missions at the changed surface and its immediate neighbors (entry point, main interaction, error/empty state, and post-action confirmation).
-- **Locale & language**: if the app supports multiple locales (e.g., Swedish + English), assign at least 2 personas to switch locales or verify untranslated strings/date formats.
-- **No synthetic overlap**: verify that the 10 missions collectively touch desktop + mobile, light + dark, happy path + error path, and navigation/reload edges.
+- **When testing a targeted PR or feature**, keep the archetypes the scaling rules pick for `N`, and point every mission at the changed surface and its immediate neighbors (entry point, main interaction, error/empty state, and post-action confirmation).
+- **Locale & language**: if the app supports multiple locales (e.g., Swedish + English), assign personas to switch locales as the rule in [`../SKILL.md`](../SKILL.md) says (at least 2, or 1 when `N < 5`), or verify untranslated strings/date formats.
+- **No synthetic overlap**: verify that the `N` missions together touch (as far as `N` allows) desktop + mobile, light + dark, happy path + error path, and navigation/reload edges.

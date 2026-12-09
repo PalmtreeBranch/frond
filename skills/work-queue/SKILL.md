@@ -23,7 +23,7 @@ Read from `AGENTS.md` or `~/.config/frond/project.md` (infer sensible defaults w
 - **Branch naming pattern:** e.g. `<tool>/<issue-key>-<slug>`.
 - **Worktree location & parallelism:** whether parallel worktrees are allowed and max concurrent items (default `1` if shared checkout constraints apply, or `2-3` for clean independent slices).
 - **Default done level:** e.g. `PR open` or `merged when green`.
-- **Risk rules:** which paths/labels trigger [`/feature-fit`](../feature-fit/SKILL.md), [`/beta-testers`](../beta-testers/SKILL.md), [`/pre-ship-review`](../pre-ship-review/SKILL.md), [`/council`](../council/SKILL.md), or human approval before opening/merging a PR.
+- **Risk rules:** which paths/labels trigger [`/feature-fit`](../feature-fit/SKILL.md), [`/beta-testers`](../beta-testers/SKILL.md), [`/review`](../review/SKILL.md) (at `standard` or `council` depth), or human approval before opening/merging a PR.
 - **Local check command:** fast affected checks/type-check/lint command (never run a slow full CI suite locally unless asked).
 
 ---
@@ -53,7 +53,7 @@ For each item in its own branch (and worktree when parallel):
 5. Run the local affected checks and lint.
 6. Commit explicit file paths with the issue key (never `git add -A`, never `git stash`, never tidy untouched files).
 7. Open a pull request whose title and body link the issue.
-8. Run any review required by the project's risk rules (`feature-fit`, `beta-testers`, `pre-ship-review`, or `council`).
+8. Run any review required by the project's risk rules (`feature-fit`, `beta-testers`, or `review`).
 9. Hand the PR to [`/land-pr`](../land-pr/SKILL.md) at the configured done level (when done level is `merged`, `merged when green`, or `live`).
 10. Update the issue with the PR link and verified final state. Close the issue only when its done level is reached.
 

@@ -1,12 +1,18 @@
 # Playbook: Bug fix
 
-Copy these steps into your checklist first. Every shipped line must trace to runtime evidence.
+**Goal:** fix the first place the system went wrong, proven by a check that fails without the fix.
 
-1. **Reproduce first:**
-   - Starting from a customer screenshot, support report, walkthrough, or call -> run [`../../replay-customer-bug/SKILL.md`](../../replay-customer-bug/SKILL.md) (scrub PII, reproduce through the normal product flow, check booking/payment/message side effects).
-   - Otherwise -> run [`../../repro-first/SKILL.md`](../../repro-first/SKILL.md) (real-surface repro + smallest failing check before editing code).
-2. **Check blast radius (if touching shared helpers, DB, auth, or webhooks):** Run [`../../blast-radius/SKILL.md`](../../blast-radius/SKILL.md) and prove the safety fact with code.
-3. **Fix root cause:** Apply the minimal fix at the first place the system went wrong. Revert any speculative edits.
-4. **Verify red-to-green:** Re-run the exact reproduction/check from Step 1 and confirm it now passes, plus fast affected checks and lint.
-5. **Prevent repeats:** If this bug class has occurred before (or is high-impact), pin it structurally with [`../../correction-loop/SKILL.md`](../../correction-loop/SKILL.md).
-6. **Clean, review & ship:** Run [`../../comment-cleanup/SKILL.md`](../../comment-cleanup/SKILL.md), run [`../../pre-ship-review/SKILL.md`](../../pre-ship-review/SKILL.md) if consequential, and run a focused cross-provider [`../../nerf-audit/SKILL.md`](../../nerf-audit/SKILL.md) if the fix touches outbound filters/denylists, prompt builders/`cache_control`, model routers/harnesses, ML/local-LM inference/training configs, or CI check scripts (skip standalone `/nerf-audit` on routine bug fixes). Open the PR and hand off to [`../../land-pr/SKILL.md`](../../land-pr/SKILL.md) + [`../../stakeholder-reply/SKILL.md`](../../stakeholder-reply/SKILL.md) if a customer is waiting.
+**Done when:**
+- The bug was reproduced on the real surface before any fix, with the smallest check that fails for the reported reason.
+- The fix is at the root cause, and speculative edits are reverted.
+- The same check now passes, plus fast affected checks and lint.
+- If a customer is waiting, the fix is landed and verified live before anyone tells them it is fixed.
+
+**Skills that usually help:**
+- [`/repro-first`](../../repro-first/SKILL.md) for the repro, including customer screenshots, reports, and calls (it strips PII and checks booking, payment, and message side effects).
+- Shared helpers, DB, auth, or webhooks touched: [`/review narrow`](../../review/SKILL.md) to prove the one safety fact.
+- The bug class happened before, or is high-impact: [`/correction-loop`](../../correction-loop/SKILL.md).
+- Before the PR: [`/comment-cleanup`](../../comment-cleanup/SKILL.md), and [`/review`](../../review/SKILL.md) if the fix is consequential.
+- Ship and tell: [`/land-pr`](../../land-pr/SKILL.md), then [`/stakeholder-reply`](../../stakeholder-reply/SKILL.md).
+
+**Order that matters:** reproduce before fixing, because a fix without a failing check proves nothing.

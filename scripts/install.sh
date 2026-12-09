@@ -20,6 +20,20 @@ link_dir() {
 link_skills() {
   local skills_root="$1"
   mkdir -p "$skills_root"
+  # Remove links to frond skills that were renamed or merged away.
+  for existing in "$skills_root"/*; do
+    [ -L "$existing" ] || continue
+    local target
+    target="$(readlink "$existing")"
+    case "$target" in
+      "$REPO_DIR"/skills/*)
+        if [ ! -e "$target" ]; then
+          rm "$existing"
+          echo "removed stale skill link: $existing"
+        fi
+        ;;
+    esac
+  done
   for skill_dir in "$REPO_DIR"/skills/*; do
     [ -d "$skill_dir" ] || continue
     local name
@@ -64,6 +78,9 @@ case "$TARGET" in
   agents)
     link_skills "$HOME/.agents/skills"
     ;;
+  grok)
+    link_skills "$HOME/.grok/skills"
+    ;;
   all)
     link_dir "$HOME/.gemini/config/plugins/frond"
     [ -d "$HOME/.cursor" ] && link_dir "$HOME/.cursor/plugins/frond" || true
@@ -74,9 +91,10 @@ case "$TARGET" in
     [ -d "$HOME/.codeium/windsurf" ] && link_skills "$HOME/.codeium/windsurf/skills" || true
     [ -d "$HOME/.gemini" ] && link_skills "$HOME/.gemini/skills" || true
     [ -d "$HOME/.agents" ] && link_skills "$HOME/.agents/skills" || true
+    [ -d "$HOME/.grok" ] && link_skills "$HOME/.grok/skills" || true
     ;;
   *)
-    echo "Usage: $0 [all|antigravity|cursor|claude|codex|opencode|copilot|windsurf|gemini-cli|agents]" >&2
+    echo "Usage: $0 [all|antigravity|cursor|claude|codex|opencode|copilot|windsurf|gemini-cli|agents|grok]" >&2
     exit 1
     ;;
 esac

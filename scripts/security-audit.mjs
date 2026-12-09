@@ -70,7 +70,7 @@ const REQUIRED_SKILL_GUARDRAILS = [
     reason: 'must forbid testing against real customer data or paid side effects',
   },
   {
-    file: 'skills/replay-customer-bug/SKILL.md',
+    file: 'skills/repro-first/SKILL.md',
     mustMatch: /strip all personal data/i,
     reason: 'must require stripping customer PII before creating test fixtures',
   },
@@ -85,27 +85,42 @@ const REQUIRED_SKILL_GUARDRAILS = [
     reason: 'must forbid silent nerfing or ideological overrides of user-configured content and scoring',
   },
   {
-    file: 'skills/pre-ship-review/SKILL.md',
+    file: 'skills/review/SKILL.md',
     mustMatch: /silent product nerfing/i,
     reason: 'must check diffs for silent product nerfing and notes-app over-blocking',
   },
   {
-    file: 'skills/pre-ship-review/SKILL.md',
-    mustMatch: /stateful hard 3-round cap/i,
-    reason: 'must enforce a stateful 3-round cap derived from review history rather than default-1 resets',
+    file: 'skills/review/SKILL.md',
+    mustMatch: /count rounds statefully/i,
+    reason: 'must count review rounds from recorded finding fates rather than default-1 resets',
   },
   {
-    file: 'skills/nerf-audit/SKILL.md',
+    file: 'skills/review/SKILL.md',
     mustMatch: /strictly read-only/i,
-    reason: 'must stay strictly read-only',
+    reason: 'reviewers must stay strictly read-only',
   },
   {
-    file: 'skills/nerf-audit/SKILL.md',
+    file: 'skills/review/SKILL.md',
+    mustMatch: /never summarize or truncate context for one provider/i,
+    reason: 'must require equal context and trace fidelity across all council seats',
+  },
+  {
+    file: 'skills/review/SKILL.md',
+    mustMatch: /no provider is sole judge/i,
+    reason: 'must forbid pinning one model provider as sole judge over rival models',
+  },
+  {
+    file: 'skills/review/references/nerf-checks.md',
+    mustMatch: /strictly read-only/i,
+    reason: 'nerf audits must stay strictly read-only',
+  },
+  {
+    file: 'skills/review/references/nerf-checks.md',
     mustMatch: /cross-provider auditor rule/i,
     reason: 'must enforce cross-provider auditing from a different model family than the code author',
   },
   {
-    file: 'skills/nerf-audit/SKILL.md',
+    file: 'skills/review/references/nerf-checks.md',
     mustMatch: /checked and clean/i,
     reason: 'must include a Checked and Clean section to separate real nerfs from legitimate constraints',
   },
@@ -113,16 +128,6 @@ const REQUIRED_SKILL_GUARDRAILS = [
     file: 'skills/system-audit/SKILL.md',
     mustMatch: /cross-provider auditor rule/i,
     reason: 'must enforce cross-provider auditing for Slice 7 and Chief Auditor passes',
-  },
-  {
-    file: 'skills/council/SKILL.md',
-    mustMatch: /equal context and trace fidelity/i,
-    reason: 'must require equal context and trace fidelity across all council seats',
-  },
-  {
-    file: 'skills/council/SKILL.md',
-    mustMatch: /no single-provider sole judge/i,
-    reason: 'must forbid pinning one model provider as sole judge over rival models',
   },
   {
     file: 'skills/correction-loop/SKILL.md',

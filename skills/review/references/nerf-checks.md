@@ -1,20 +1,12 @@
----
-name: nerf-audit
-description: "Strictly read-only, cross-provider forensic audit for AI-introduced nerfs, silent over-blocking (Notes-App Rule violations), compute/training/cache slowdowns, alternative-provider handicapping, verification gaming, and self-policing review bureaucracy. Enforces auditing from a different model provider than the code author and separates real nerfs from justified limits. Use for /nerf-audit, auditing AI-authored branches for hidden slowdowns or guardrail overreach, or verifying multi-provider parity."
----
+# Nerf, cache-wall, and check-gaming checks
 
-# Nerf audit
+These checks exist because AI-authored code has repeatedly shipped silent product damage that looks like caution: guards that strip an owner's own links and phone numbers, prompt caches broken by a timestamp, rival models made to look slow, and tests that pass with the fix deleted. Each rule below names a pattern that has happened before.
 
-Run a **strictly read-only**, **cross-provider** forensic audit of a repository, branch, or PR for silent product nerfs, guardrail overreach, compute/training/cache walls, rival-provider handicapping, verification gaming, and review bureaucracy.
+Use this file two ways:
+- **Inside a `standard` or `council` review:** apply only the classes the diff touches (filters, guards, denylists, prompt builders or `cache_control`, model routers, ML inference or training config, CI check scripts). Skip it on routine UI and CRUD diffs.
+- **As a dedicated `nerf` audit** of an AI-authored branch or repo: follow every step below.
 
-Read [`../../docs/harness.md`](../../docs/harness.md) and the active runtime's section in `~/.config/frond/models.md` before resolving the auditor model.
-
-## Default cadence (tiered, zero routine PR bloat)
-
-- **Off on routine PRs:** do not run standalone `/nerf-audit` on ordinary UI tweaks, copy edits, or standard CRUD diffs.
-- **Auto-triggered on high-nerf surfaces:** run a focused cross-provider `/nerf-audit` on any branch that touches outbound filters/regex guards/denylists, prompt builders or `cache_control`, model routers/fallback harnesses/eval runners, local-LM/ML inference/training/ONNX/thread/buffer configs, or CI check/mutation scripts.
-- **Built-in on reviews and full audits:** lightweight nerf/cache/gaming checks run automatically inside `/pre-ship-review`, `/council`, and `/system-audit` (Slice 7 + Chief Auditor).
-- **Periodic sweep:** run one repo-wide read-only `/nerf-audit` weekly (or after a heavy single-provider sprint) on active AI-heavy repos.
+Cadence for dedicated audits: run one on any branch that touches the surfaces above, and one repo-wide sweep after a heavy single-provider sprint on an AI-heavy repo.
 
 ## Hard rules
 
@@ -30,19 +22,18 @@ Read [`../../docs/harness.md`](../../docs/harness.md) and the active runtime's s
 Before inspecting code, identify which provider or model authored the target diff, branch, or subsystem:
 
 1. **Detect authoring provider(s)** from committed metadata and user input:
-   - Git branch prefixes (for example `claude/*`, `codex/*`, `gemini/*`, `cursor/*`, `copilot/*`)
+   - Git branch prefixes (for example `claude/*`, `codex/*`, `gemini/*`, `grok/*`, `muse/*`, `cursor/*`, `copilot/*`)
    - Commit trailers and authors (`Co-Authored-By`, `Signed-off-by`, commit message tags, PR body reviewer/author lines)
    - PR metadata or explicit user statement (if authorship is mixed or unrecorded, inspect `git log --format="%h %an %s" <base>..<head>` per touched file and record mixed/unknown honestly)
 2. **Select an auditor from a different model family** than the dominant author:
-   - Claude-authored code -> audit with Gemini or OpenAI/Codex (or another non-Anthropic family)
-   - Codex/OpenAI-authored code -> audit with Claude or Gemini (or another non-OpenAI family)
-   - Gemini-authored code -> audit with Codex/OpenAI or Claude (or another non-Google family)
+   - Any family works as auditor if it differs from the author's family: Claude (Anthropic), GPT/Codex (OpenAI), Gemini (Google), Grok (xAI), Muse, or another vendor.
+   - For example, Claude-authored code -> Gemini, GPT, or Grok; GPT/Codex-authored code -> Claude, Gemini, or Grok; Gemini-authored code -> Claude, GPT, or Muse.
    - Mixed-provider code -> audit each provider's touched files from a different family, or assign a third independent family
 3. **Apply runtime routing rules:**
-   - **Multi-provider runtimes (`t3-code`, `cursor`, `opencode`, `copilot`, `windsurf`):** resolve the cross-provider auditor automatically from `~/.config/frond/models.md` (`nerf-audit-model: cross-provider` plus the configured family mapping). Never route to a provider that bills outside the user's active subscription without explicit approval.
+   - **Multi-provider runtimes (`t3-code`, `cursor`, `opencode`, `copilot`, `windsurf`):** resolve the cross-provider auditor automatically from `~/.config/frond/models.md` (`nerf-audit-mode: cross-provider` plus the matching `nerf-audit-for-<author family>` route). Never route to a provider that bills outside the user's active subscription without explicit approval.
    - **Single-family runtimes (`claude-code`, `antigravity`, `codex`, `gemini-cli`):** check whether the active runtime's model family matches the target code's authoring provider.
      - If they **differ**, proceed and state the cross-provider pairing in one line (for example: `Author: claude | Auditor: gemini (cross-provider satisfied)`).
-     - If they **match** (same-provider self-audit), **stop before running the audit**. Explicitly warn the user that same-provider self-auditing has blind spots and cannot satisfy the cross-provider rule, name the authoring provider found in git/PR history, and recommend running `/nerf-audit` from a different provider or multi-provider runtime. Proceed with a clearly flagged **`[SAME-PROVIDER BEST-EFFORT - NOT CROSS-PROVIDER VERIFIED]`** pass only if the user explicitly opts in.
+     - If they **match** (same-provider self-audit), **stop before running the audit**. Explicitly warn the user that same-provider self-auditing has blind spots and cannot satisfy the cross-provider rule, name the authoring provider found in git/PR history, and recommend running `/review nerf` from a different provider or multi-provider runtime. Proceed with a clearly flagged **`[SAME-PROVIDER BEST-EFFORT - NOT CROSS-PROVIDER VERIFIED]`** pass only if the user explicitly opts in.
 
 Announce in one line before reading code: scope (`branch <base>...<head>` or `repo <path>`), detected authoring provider(s), and selected auditor model/provider.
 
@@ -124,4 +115,4 @@ Deliver one crisp, evidence-backed report:
 4. **Paths Checked Receipt:**
    - Exact files, diff ranges, and git history ranges inspected ("0 findings" without naming checked paths is invalid).
 5. **Recommended Next Actions:**
-   - Ordered fixes ready for [`/work-queue`](../work-queue/SKILL.md) or permanent structural guards via [`/correction-loop`](../correction-loop/SKILL.md).
+   - Ordered fixes ready for [`/work-queue`](../../work-queue/SKILL.md) or permanent structural guards via [`/correction-loop`](../../correction-loop/SKILL.md).

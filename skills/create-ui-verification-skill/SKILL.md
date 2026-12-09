@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Create a UI verification skill
 
-Generate a project-local `verify-<app>` skill (under `.agents/skills/verify-<app>/` or `.cursor/skills/verify-<app>/`, matching the repo's convention) so any future agent (and [`/beta-testers`](../beta-testers/SKILL.md)) can launch, health-check, drive, audit, and tear down the real web application safely.
+Generate a project-local `verify-<app>` skill (under `.agents/skills/verify-<app>/`, `.claude/skills/verify-<app>/`, or `.cursor/skills/verify-<app>/`, matching the repo's convention; `.agents/skills/` when several runtimes share the repo) so any future agent (and [`/beta-testers`](../beta-testers/SKILL.md)) can launch, health-check, drive, audit, and tear down the real web application safely.
 
 Write the generated skill for a cold agent mid-task, not for a human tutorial. Leave zero placeholders.
 
@@ -62,7 +62,8 @@ Build one zero-mystery CLI helper with these exact subcommands:
    - `state` reports current URL, `<html lang>`, active theme, `pageErrors` count, and `horizontalOverflow` boolean.
 
 5. **`detect --run-dir DIR [path] [--viewport WxH] [--cdp] [--save PATH]`**
-   - Runs rendered contrast, overflow, and layout checks (`impeccable detect` when installed, or built-in DOM contrast/overflow/a11y audit) and saves JSON into `$EVIDENCE_DIR`.
+   - Runs rendered contrast, overflow, and layout checks and saves JSON into `$EVIDENCE_DIR`. When the `impeccable` CLI is installed, call `impeccable detect --json --viewport <WxH> <url>` for the running app (once at `1440x900`, once at `390x844`) and `impeccable detect --json --changed` for source files; exit code `0` means no findings and `2` means findings. Otherwise use the built-in DOM contrast/overflow/a11y audit.
+   - Record what was scanned (URLs, viewports, file count) next to the result. An empty result is not proof the UI is clean: the detector does not judge layout or hierarchy.
 
 6. **`http --run-dir DIR <METHOD> <path> [--no-follow] [--save PATH]`**
    - Direct HTTP probe for redirects, headers, auth gates, and status codes, saved to `$EVIDENCE_DIR`.

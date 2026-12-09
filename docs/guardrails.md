@@ -1,6 +1,6 @@
 # Cross-tool guardrails & "no-done-while-red" hooks
 
-Prompts can be forgotten halfway through a long agent run. Mechanical fences and hooks run every time. These templates work across Antigravity, Claude Code, Cursor, and plain git repos.
+Prompts can be forgotten halfway through a long agent run. Mechanical fences and hooks run every time. These templates work with any model family (Claude, GPT/Codex, Gemini, Grok, Muse, and others) because they run in the runtime or in git, not in the prompt. The git pre-push fallback works in every tool.
 
 ## 1. Standing deny rules (recommended baseline)
 
@@ -9,10 +9,13 @@ Configure your runtime's deny rules (evaluated before Ask/Allow) so agents canno
 ```text
 command(sudo)
 command(rm -rf)
-command(git push)
+command(git push --force)
+command(git push -f)
 write_file(.git/)
 write_file(.env)
 ```
+
+Do not deny plain `git push`: `land-pr`, `work-queue`, `consolidate`, and `test-fit` push feature branches. Protect the base branch with branch protection on the git host instead.
 
 Keep paid credit overages off by default until you measure normal task burn.
 
@@ -28,13 +31,17 @@ set -euo pipefail
 
 # Replace with your repo's fast affected check or test command
 if npm test --silent > /dev/null 2>&1; then
-  echo '{"decision":"stop"}'
-else
-  echo '{"decision":"continue","reason":"Checks are red. Fix the root cause. Do not delete, skip, or loosen assertions."}'
+  exit 0
 fi
+echo "Checks are red. Fix the root cause. Do not delete, skip, or loosen assertions." >&2
+exit 2
 ```
 
+Exit `0` lets the agent stop. Exit `2` with a message on stderr is the blocking signal in Claude Code, and the message goes back to the agent. Other runtimes use their own contract, so check that runtime's hook docs and change the last two lines if needed. If a runtime has no stop hook, use the pre-push fallback below.
+
 ### Antigravity (`.agents/hooks.json`)
+
+Confirm the blocking signal in the Antigravity hook docs before relying on this block.
 
 ```json
 {

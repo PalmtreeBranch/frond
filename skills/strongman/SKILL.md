@@ -30,7 +30,7 @@ In 2-3 lines (internal or brief status):
 
 ### 2. Break tunnel vision with a fresh model (different provider preferred)
 When the current session is stuck or repeating itself, delegate the bottleneck to a **fresh subagent** with zero stale conversation baggage:
-- **Prefer a different model family/provider** when available (check `~/.config/frond/models.md` or T3 Code / multi-model capabilities), or a **different model tier** within the same provider (for example, a fast creative Sonnet/Flash explorer when Opus is over-thinking, or a flagship deep model when a smaller model missed a subtle constraint).
+- **Prefer a different model family/provider** when available (check `~/.config/frond/models.md` or T3 Code / multi-model capabilities), or a **different model tier** within the same provider (for example, the same model at lower reasoning effort or a faster tier when it is over-thinking, or a flagship model when a smaller one missed a subtle constraint; this works the same for Claude, GPT, Gemini, Grok, Muse, or any other family).
 - Give it a tight, outcome-oriented brief:
   - The goal and observable done state.
   - What failed so far (do not repeat it).

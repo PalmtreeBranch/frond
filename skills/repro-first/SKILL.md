@@ -1,12 +1,23 @@
 ---
 name: repro-first
-description: "Lean bug-fix workflow for small agile teams: reproduce the bug on the real surface first, capture the smallest failing check or script that goes red without the fix, apply the minimal root-cause fix, and prove it goes green. Skips heavy test scaffolding when a focused script or browser check proves more. Use for /repro-first, fixing a bug, or writing a regression check."
-disable-model-invocation: true
+description: "Lean bug-fix workflow: reproduce the bug on the real surface first, capture the smallest check that goes red without the fix, apply the minimal root-cause fix, and prove it goes green. Starting from a customer screenshot, support report, walkthrough, or call, it first turns the report into an anonymized replay case and checks booking, payment, and outbound-message side effects before and after the fix. Use for /repro-first, fixing a bug, writing a regression check, or debugging a reported customer issue."
 ---
 
 # Repro first
 
 Every bug fix must trace to real runtime evidence, not a plausible theory. Reproduce the failure first, lock it down with the smallest honest check that fails before the fix, apply the smallest root-cause fix, and prove the same check passes.
+
+## Starting from a customer report
+
+When the bug comes from a customer screenshot, support ticket, inbound message, call transcript, or walkthrough, these rules apply on top of the workflow below:
+
+- **Strip all personal data before writing any fixture or test.** Replace names, phone numbers, emails, venue or account names, booking references, tokens, and free-text PII with synthetic placeholders. Never commit customer PII to git.
+- **Extract only what drives the code path:** the actor and role (guest, member, staff, admin, fresh install), the account settings (flags, plan, locale, timezone, integrations, missing config), the exact sequence of inputs, and the observed harm (what the user saw, and any wrong or missing side effect).
+- **Drive the normal product flow:** the real UI route, API handler, webhook parser, or tool dispatch, never a shortcut that skips validation, auth, settings resolution, or side-effect emitters.
+- **Assert the side effects, not only the screen.** Check whether a booking, payment, email, SMS, webhook, or notification happened, with exact call count and payload, including `0` when nothing should fire. Do this for both the failing and the fixed replay.
+- **Never replay against live customer accounts or production side effects.** Use local dev, an isolated or demo mode, or mocked provider boundaries.
+- If the replay passes on the first try, a real precondition is missing (role, setting, locale, timing, data shape). Read the report again until the failure reproduces.
+- If a customer is waiting, hand the verified fix to [`/land-pr`](../land-pr/SKILL.md) and then [`/stakeholder-reply`](../stakeholder-reply/SKILL.md).
 
 ## Workflow
 

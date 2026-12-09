@@ -65,7 +65,7 @@ Follow the 6-part structure above.
 ### 5. Run the style check
 Run [`/anti-ai-writing`](../anti-ai-writing/SKILL.md) in `edit` mode on the draft, then confirm these message-specific rules:
 - No `"I hope this finds you well"`, `"rest assured"`, `"thank you for your patience"`, or generic pleasantries.
-- No rule-of-three adjective lists, no em dashes, and no headings or bullet lists inside a short message.
+- No rule-of-three adjective lists, no em dashes (this rule wins over a voice sample), and no headings or bullet lists inside a short message.
 - Short sentences. Use the recipient's first name where culturally natural.
 - Zero internal IDs, vendor/stack names, internal links, or another customer's data.
 

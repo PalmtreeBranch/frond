@@ -35,7 +35,7 @@ Everything else dies:
 
 ## Step 1: Run a fresh comment-auditor pass
 
-Spawn one fresh subagent scoped strictly to the target files/diff with this rule: **edit comments only (never alter executable application logic)** and return a report with:
+When the diff spans many files, or this session wrote the comments, spawn one fresh subagent so the pass gets fresh eyes. For a small diff you did not write, do the pass yourself. Scope it strictly to the target files/diff with this rule: **edit comments only (never alter executable application logic)** and return a report with:
 - Files touched and total comment deletions
 - **`REFACTOR` flags**: symbols in our own code where a deleted comment was papering over confusing naming, a workaround, or a correctness/type suppression (`@ts-ignore`, `@ts-expect-error`, safety `eslint-disable`)
 - **`ENCODE` flags**: constraint comments (`do not remove`, `must stay in this order`, `keep in sync with X`) that claim an invariant nothing enforces
@@ -47,7 +47,7 @@ Before deleting or keeping any `IMPORTANT` / `do not remove` comment, the audito
 
 ## Step 2: Parent verification
 
-Inspect the subagent's diff and report carefully:
+Inspect the pass's diff and report carefully (items 2 and 3 apply even when you ran the pass yourself):
 1. **Reject** any edit to application logic, any edit outside scope, or any deleted keep-list item. Revert and re-run once if the subagent violated scope or touched logic.
 2. **Audit every kept comment:** if a kept comment is actually about our own code or lacks proof of a live external constraint, delete it and add a `REFACTOR` or `ENCODE` flag.
 3. **Audit missed suppressions:** grep the scoped diff for `eslint-disable`, `@ts-ignore`, `@ts-expect-error`, `biome-ignore`, `noqa`, `# type: ignore`. Any suppression hiding a real correctness or safety check becomes a `REFACTOR` flag.

@@ -113,7 +113,7 @@ For each batch (up to `--batches N`), start from a clean branch/worktree off `or
    - Temporarily break one core behavior covered by the consolidated suite to confirm it fails cleanly, then restore.
 4. **Verify & ship small:**
    - Run the affected suite + full fast CI gate locally.
-   - When `pre-ship-review` inspects a `/test-fit` PR, include the **Coverage Equivalence Receipt** in the PR body (`## Verification`) so intentional pruning is distinguished from test-cheating.
+   - When `/review` inspects a `/test-fit` PR, include the **Coverage Equivalence Receipt** in the PR body (`## Verification`) so intentional pruning is distinguished from test-cheating.
    - Open one small ready PR (<40-line body + Receipt Table) and hand off to [`../land-pr/SKILL.md`](../land-pr/SKILL.md) (or continue via [`../work-queue/SKILL.md`](../work-queue/SKILL.md)). Stop if 2 test/CI rounds fail on a batch or the `--batches` budget is reached.
 
 ---
