@@ -179,6 +179,26 @@ const REQUIRED_SKILL_GUARDRAILS = [
     mustMatch: /stop after writing the prompt/i,
     reason: 'must hand back the rewritten prompt for review instead of executing it',
   },
+  {
+    file: 'skills/code-not-prompts/SKILL.md',
+    mustMatch: /never add a prompt rule when deterministic code can enforce it/i,
+    reason: 'must enforce the ladder before adding prompt instructions',
+  },
+  {
+    file: 'skills/code-not-prompts/SKILL.md',
+    mustMatch: /no prompt line survives without blind eval proof/i,
+    reason: 'must require blind eval proof for surviving prompt rules',
+  },
+  {
+    file: 'skills/code-not-prompts/SKILL.md',
+    mustMatch: /never paste failing eval cases into the prompt/i,
+    reason: 'must forbid overfitting prompts by pasting failing eval cases',
+  },
+  {
+    file: 'skills/code-not-prompts/SKILL.md',
+    mustMatch: /strip all personal data/i,
+    reason: 'must require stripping customer PII before saving regression eval cases',
+  },
 ];
 
 function walk(dir) {

@@ -20,6 +20,7 @@ Use this list in help mode, or when two skills look alike. Each skill's own desc
 | Strip slop comments and unsafe suppressions before review | [`/comment-cleanup`](../../comment-cleanup/SKILL.md) | `/comment-cleanup` |
 | Deduplicate parallel helpers in small closed-loop PRs | [`/consolidate`](../../consolidate/SKILL.md) | `/consolidate --batches 3 deduplicate webhook and retry helpers` |
 | Audit CI and tests for bypasses, gaps, slow runs, and sprawl | [`/test-fit`](../../test-fit/SKILL.md) | `/test-fit --batches 3 fix CI bypasses and trim redundant checks` |
+| Move AI rules from prompts to code, schemas, tool gates, and blind evals | [`/code-not-prompts`](../../code-not-prompts/SKILL.md) | `/code-not-prompts audit the voice agent prompt and move code rules out` |
 | Review a committed branch (narrow, standard, council, or nerf) | [`/review`](../../review/SKILL.md) | `/review narrow what could changing this webhook payload break?` |
 | Full security, scalability, performance, and AI-integrity audit | [`/system-audit`](../../system-audit/SKILL.md) | `/system-audit full --explorers balanced --chief deep` |
 | Merge when green, release, and verify live | [`/land-pr`](../../land-pr/SKILL.md) | `/land-pr merge when green and verify live` |
@@ -36,3 +37,4 @@ Use this list in help mode, or when two skills look alike. Each skill's own desc
 - **`/anti-ai-writing` vs `/stakeholder-reply` vs `/locale-craft` vs `/comment-cleanup`:** `anti-ai-writing` is the style pass for any prose; `stakeholder-reply` adds message structure, verified facts, and the send gate; `locale-craft` owns translation and ICU safety; `comment-cleanup` handles code comments.
 - **`/handover` vs `/stakeholder-reply`:** `handover` briefs another agent; `stakeholder-reply` writes to a person.
 - **`/consolidate` vs `/test-fit` vs `/comment-cleanup`:** `comment-cleanup` works inside one diff; `consolidate` deduplicates production code one closed-loop PR at a time; `test-fit` does the same for CI and tests.
+- **`/code-not-prompts` vs `/correction-loop` vs `/hill-climb` vs `/repro-first`:** `repro-first` reproduces and fixes any bug with a minimal check; `correction-loop` stops repeated engineering mistakes across code/types/lint/tests/docs; `hill-climb` iterates one hypothesis at a time on a frozen metric until plateau; `code-not-prompts` specifically keeps AI product behavior out of prompt soup using the five-level AI ladder, blind eval gates, and anonymized AI regression evals.

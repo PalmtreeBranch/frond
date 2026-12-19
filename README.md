@@ -77,6 +77,7 @@ cross-provider nerf:/review nerf audit this AI-authored branch for silent nerfs,
 fast diff sweep:    /system-audit --scope diff
 de-entropy batch:   /consolidate --batches 3 deduplicate webhook and retry helpers
 audit & trim tests: /test-fit --batches 3 fix CI bypasses, fill gaps, and cut slow/redundant checks
+code over prompts:  /code-not-prompts audit the voice agent prompt and move code rules out
 run an issue list:  /work-queue do VOC-120, VOC-124, and VOC-129 in order to PR open
 ship it cleanly:    /land-pr merge when green and verify live
 customer update:    /stakeholder-reply draft a short Swedish email to Anna saying it is live
@@ -87,7 +88,7 @@ climb an eval/fix:  /hill-climb get the booking eval above 95% and stop if gains
 unstick a loop:     /strongman push this local Playwright setup over the finish line
 ```
 
-## All 23 skills
+## All 24 skills
 
 <details>
 <summary>Open the full skill list</summary>
@@ -126,6 +127,7 @@ unstick a loop:     /strongman push this local Playwright setup over the finish 
 | --- | --- | --- |
 | [`/consolidate`](./skills/consolidate/SKILL.md) | Deduplicating parallel helpers, removing shallow wrappers, or reducing codebase entropy | Maps high-churn hotspots ("Day 1 with full hindsight"), runs the Deletion Test + Semantic Equivalence Gate, locks a behavioral baseline, migrates callers, and deletes the old path in small, low-revert closed-loop PRs |
 | [`/test-fit`](./skills/test-fit/SKILL.md) | Auditing CI and test suites that feel bypassable, slow, gap-ridden, or bloated | Audits CI bypasses and vacuous tests, adds missing behavioral tests on critical paths, speeds up slow runs (with before/after timing), and merges/deletes redundant checks with a Coverage Equivalence Receipt |
+| [`/code-not-prompts`](./skills/code-not-prompts/SKILL.md) | Editing prompts, auditing prompt bloat, or turning a production AI bug into an eval | Enforces a five-level ladder (code > schema > tool gate > output guard > prompt last resort), requires blind eval proof for surviving prompt lines, and turns anonymized production AI bugs into permanent regression evals |
 | [`/comment-cleanup`](./skills/comment-cleanup/SKILL.md) | Before opening a PR or after heavy AI edits | Deletes slop comments and unsafe lint/TS suppressions, flags internal workarounds to refactor, and proposes checks for claimed constraints |
 | [`/review`](./skills/review/SKILL.md) | Before a PR or merge, or "what could this break?" | Read-only review at the depth the change needs (`narrow`, `standard`, `council`, `nerf`), owner-verified finding fates, and a stop-and-ask checkpoint after 3 rounds |
 | [`/system-audit`](./skills/system-audit/SKILL.md) | Full security, scalability, performance, and AI-integrity audit (or `--scope nerfs` / `--scope diff`) | 7 parallel mid-tier explorers (including cross-provider Slice 7) plus a larger flagship cross-provider Chief Auditor/Skeptic pass, ranked by Severity x Likelihood (`P0` to `P3`) and Effort |
